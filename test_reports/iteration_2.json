@@ -1,0 +1,37 @@
+{
+  "summary": "Re-tested Menu Ingestion after architecture change to background-task extraction + status polling. Backend: 15/15 pytest tests passed (health, /menu/reference, upload, background extract + polling, idempotency, status, get/list, approve+persist, enrich guard/404). Frontend: CSV upload via dropzone advances to Extract step, Start Extraction triggers background job, polling completes, preview table renders 12 rows, 'Proceed to Enrichment' button shown, success toast 'Extracted 12 menu items!' displayed.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_menu_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py is ~760 lines and still mixes models, prompts, helpers, background tasks and routes - should be split into routers/services/models modules.",
+    "Background tasks are launched with asyncio.ensure_future; if the worker process restarts mid-extraction, status will remain stuck at 'extracting' forever. Consider persistent job queue (Celery/ARQ) or a watchdog that resets stale 'extracting' sessions on startup.",
+    "POST /menu/{session_id}/extract returns status 'extracting' even when the underlying source_type is unknown/unsupported; the background task then silently produces 0 items without marking extraction_failed. Add validation upfront.",
+    "PUT /menu/{session_id}/approve still does not validate that session is in 'enriched' state - any session can be approved with arbitrary payload.",
+    "No file-size or rate limit on /menu/upload; large PDFs stored as base64 in MongoDB can exhaust memory and document size (16MB cap).",
+    "@app.on_event('shutdown') is deprecated; use FastAPI lifespan context manager.",
+    "parse_json_response silently returns [] on AI JSON-parse failure; extraction will finish as 'extracted' with 0 items instead of 'extraction_failed', misleading the UI.",
+    "ExtractionView polling has no timeout - if status is stuck on 'extracting' the UI will poll forever with no user-facing message."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_menu_api.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "No auth required",
+  "seed_data_creation": "Used /app/test_menu.csv. Created several MongoDB menu_sessions during the test run; no cleanup performed (does not affect functionality).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend tests at /app/backend/tests/test_menu_api.py now cover background extraction + status polling (_poll_status helper). Run with REACT_APP_BACKEND_URL env set (test loads it from environment, no default). Enrichment/PDF/image/URL paths NOT tested end-to-end because Emergent LLM budget is exhausted per instructions; only the enrich 400/404 guard paths are tested. Frontend flow tested: UploadZone dropzone → ExtractionView with polling → preview table → Proceed to Enrichment button. Enrichment/Approval screens beyond that were not exercised.",
+  "rca of the issue": "No issues found - all targeted features work as specified."
+}

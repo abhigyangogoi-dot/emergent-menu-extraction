@@ -1,0 +1,13 @@
+category,name,description,price,ingredients,variations
+Starters,Garlic Bread,Freshly baked ciabatta with garlic butter,$6.50,"bread, garlic, butter, parsley",
+Starters,Bruschetta,Toasted sourdough topped with tomatoes and basil,$8.00,"sourdough bread, tomatoes, basil, olive oil, garlic",
+Starters,Soup of the Day,Chef's daily creation served with crusty bread,$7.50,"seasonal vegetables, cream, herbs",
+Main Course,Grilled Salmon,Atlantic salmon with lemon butter sauce,$22.00,"salmon fillet, lemon, butter, capers, asparagus",
+Main Course,Chicken Parmesan,Breaded chicken breast with marinara and mozzarella,$18.50,"chicken breast, breadcrumbs, marinara sauce, mozzarella cheese, parmesan",
+Main Course,Mushroom Risotto,Creamy arborio rice with wild mushrooms,$16.00,"arborio rice, wild mushrooms, parmesan, white wine, vegetable stock",
+Main Course,Fish and Chips,Beer-battered cod with thick-cut fries,$15.00,"cod fillet, beer batter, potatoes, peas, tartar sauce",
+Desserts,Tiramisu,Classic Italian coffee-flavoured dessert,$9.00,"mascarpone, espresso, ladyfingers, cocoa, eggs",
+Desserts,Chocolate Brownie,Warm fudgy brownie with vanilla ice cream,$8.50,"dark chocolate, butter, eggs, sugar, flour, walnuts",
+Beverages,House Red Wine,Merlot from local vineyard,$8.00,merlot grapes,"Glass: $8, Bottle: $32"
+Beverages,Craft Beer,Selection of local craft beers,$7.00,barley malt hops water yeast,"Pint: $7, Half: $4"
+Beverages,Fresh Orange Juice,Freshly squeezed orange juice,$5.00,oranges,

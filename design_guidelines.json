@@ -1,0 +1,98 @@
+{
+  "theme": "light",
+  "archetype": "1_organic_earthy",
+  "mood": "Clean, appetizing, highly functional, trustworthy",
+  "colors": {
+    "background": "#FDFCF8",
+    "surface": "#FFFFFF",
+    "primary": "#C2410C",
+    "primary_hover": "#9A3412",
+    "secondary": "#4D7C0F",
+    "text_primary": "#1C1917",
+    "text_secondary": "#57534E",
+    "border": "#E7E5E4",
+    "success": "#16A34A",
+    "warning": "#EAB308",
+    "danger": "#DC2626",
+    "info": "#0284C7"
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Outfit, sans-serif",
+      "body": "Manrope, sans-serif"
+    },
+    "scale": {
+      "h1": "text-4xl tracking-tight font-bold",
+      "h2": "text-2xl tracking-tight font-semibold",
+      "h3": "text-xl font-medium",
+      "h4": "text-lg font-medium",
+      "body": "text-sm leading-relaxed",
+      "table_cell": "text-sm",
+      "label": "text-xs tracking-wider uppercase font-semibold"
+    }
+  },
+  "spacing_and_layout": {
+    "strategy": "Control Room Grid (Dense data, optimized for scanning)",
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "panels": "p-6 rounded-xl border border-stone-200 bg-white shadow-sm",
+    "table": "w-full border-collapse border border-stone-200",
+    "table_header": "bg-stone-50 border-b border-stone-200 text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-stone-500 sticky top-0 z-10",
+    "table_cell": "border-b border-stone-200 px-4 py-3 text-sm text-stone-800",
+    "upload_zone": "border-2 border-dashed border-stone-300 rounded-xl p-12 text-center bg-stone-50 hover:bg-stone-100 transition-colors cursor-pointer"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#C2410C] text-white hover:bg-[#9A3412] px-4 py-2 rounded-lg font-medium transition-colors shadow-sm",
+      "secondary": "bg-white text-stone-700 border border-stone-200 hover:bg-stone-50 px-4 py-2 rounded-lg font-medium transition-colors",
+      "ghost": "bg-transparent text-stone-600 hover:text-stone-900 hover:bg-stone-100 px-4 py-2 rounded-lg font-medium transition-colors"
+    },
+    "tags": {
+      "allergen": "inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800",
+      "dietary": "inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800",
+      "neutral": "inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-800"
+    },
+    "progress_indicator": {
+      "container": "flex items-center space-x-4",
+      "step_active": "flex items-center justify-center w-8 h-8 rounded-full bg-[#C2410C] text-white font-bold text-sm ring-4 ring-[#C2410C]/20",
+      "step_inactive": "flex items-center justify-center w-8 h-8 rounded-full border-2 border-stone-300 text-stone-400 font-bold text-sm",
+      "line": "flex-1 h-0.5 bg-stone-200"
+    }
+  },
+  "motion": {
+    "hover": "transition-all duration-200 ease-in-out",
+    "table_row": "hover:bg-stone-50 transition-colors",
+    "card_lift": "hover:-translate-y-1 hover:shadow-md transition-all duration-300"
+  },
+  "accessibility": {
+    "contrast": "Ensure all text meets 4.5:1 ratio. Text on primary buttons must be white.",
+    "focus": "focus:outline-none focus:ring-2 focus:ring-[#C2410C] focus:ring-offset-2",
+    "testing": "All interactive elements MUST include data-testid attribute in kebab-case (e.g. data-testid='upload-zone', data-testid='approve-allergen-btn')"
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1544457070-4cd773b4d71e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBtaW5pbWFsJTIwY2FmZSUyMGludGVyaW9yfGVufDB8fHx8MTc3NzU3MjIxMHww&ixlib=rb-4.1.0&q=85",
+        "category": "onboarding_background",
+        "description": "Modern minimal cafe interior. Use for split-screen login or empty state background."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1484412509196-57eda96981e8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwxfHxmcmVzaCUyMHZlZ2V0YWJsZXMlMjBjb29raW5nJTIwdG9wJTIwdmlld3xlbnwwfHx8fDE3Nzc1NzIyMjN8MA&ixlib=rb-4.1.0&q=85",
+        "category": "empty_state",
+        "description": "Fresh vegetables top view. Use as a soft opacity background or illustration for the AI enrichment waiting screen."
+      }
+    ],
+    "icons": {
+      "library": "lucide-react",
+      "instructions": "Use lucide-react for all UI icons (upload, check, alert, edit, trash, chevron, download)."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Install Outfit and Manrope fonts via Google Fonts or standard imports.",
+    "Build the multi-step flow: 1) Upload, 2) Extract (simulated progress state), 3) Enrich & Approve (Data Table + Contextual Sidebar Panel).",
+    "The central component is the 'Menu Data Table'. Use standard HTML table structure heavily styled with Tailwind, or Shadcn UI Table. Make sure to implement sticky headers and horizontal scrolling.",
+    "Data Table columns must include: Category, Name, Description, Price, Dietary Tags, Ingredients, Allergens, Promotion Tags, Stock Status, Variations.",
+    "Implement the 'AI Enrichment Panel' as a side drawer or sticky panel that suggests additions (Allergens, Dietary Tags) based on the active row selected.",
+    "Use standard customized Tailwind classes based on the colors and spacing defined here.",
+    "Ensure all interactive UI elements have appropriate hover states, focus rings, and data-testid tags."
+  ]
+}
